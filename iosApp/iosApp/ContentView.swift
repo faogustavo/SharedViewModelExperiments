@@ -3,10 +3,9 @@ import Shared
 
 struct ContentView: View {
     @KmpViewModel private var dogsViewModel: DogViewModel
-    @State var state: DogViewModel.State? = nil
     
     var body: some View {
-        Group {
+        Observing(dogsViewModel.state) { state in
             switch onEnum(of: state) {
                 case .success(let breeds):
                     List(breeds.data, id: \.self) { breed in
@@ -19,16 +18,9 @@ struct ContentView: View {
                     Button("Fetch") {
                         dogsViewModel.fetchBreeds()
                     }
-                case .none:
-                    EmptyView()
             }
         }
         .onAppear { dogsViewModel.fetchBreeds() }
-        .task {
-            for await state in dogsViewModel.state {
-                self.state = state
-            }
-        }
     }
 }
 

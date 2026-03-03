@@ -70,3 +70,9 @@ android {
                 .toInt()
     }
 }
+
+skie {
+    features {
+        enableSwiftUIObservingPreview = true
+    }
+}
